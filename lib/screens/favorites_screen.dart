@@ -21,103 +21,114 @@ class FavoritesScreen extends ConsumerWidget {
         ),
         backgroundColor: Colors.transparent,
       ),
-      body: ListView.builder(
-        itemCount: favMealsList.length,
-        itemBuilder: (context, index) {
-          return InkWell(
-            onTap: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) =>
-                      MealDetailsScreen(meal: favMealsList[index]),
-                ),
-              );
-            },
-            child: Card(
-              margin: EdgeInsets.all(6),
-              elevation: 2,
-              clipBehavior: Clip.hardEdge,
-              child: Stack(
-                children: [
-                  Image.network(
-                    favMealsList[index].imageURL,
-                    fit: BoxFit.cover,
-                  ),
-                  Positioned(
-                    bottom: 0,
-                    left: 0,
-                    right: 0,
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                        vertical: 6,
-                        horizontal: 24,
+      body: favMealsList.isNotEmpty
+          ? ListView.builder(
+              itemCount: favMealsList.length,
+              itemBuilder: (context, index) {
+                return InkWell(
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) =>
+                            MealDetailsScreen(meal: favMealsList[index]),
                       ),
-                      color: Colors.black54,
-                      child: Column(
-                        children: [
-                          Text(
-                            favMealsList[index].title,
-                            style: TextStyle(
-                              fontWeight: FontWeight.w600,
-                              color: Colors.white,
-                              fontSize: 28,
+                    );
+                  },
+                  child: Card(
+                    margin: EdgeInsets.all(6),
+                    elevation: 2,
+                    clipBehavior: Clip.hardEdge,
+                    child: Stack(
+                      children: [
+                        Image.network(
+                          favMealsList[index].imageURL,
+                          fit: BoxFit.cover,
+                        ),
+                        Positioned(
+                          bottom: 0,
+                          left: 0,
+                          right: 0,
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                              vertical: 6,
+                              horizontal: 24,
+                            ),
+                            color: Colors.black54,
+                            child: Column(
+                              children: [
+                                Text(
+                                  favMealsList[index].title,
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.w600,
+                                    color: Colors.white,
+                                    fontSize: 28,
+                                  ),
+                                ),
+                                Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceEvenly,
+                                  children: [
+                                    InfoTape(
+                                      icon: Icon(
+                                        Icons.timer,
+                                        color: Colors.white,
+                                      ),
+                                      text: Text(
+                                        favMealsList[index].duration.toString(),
+                                        style: TextStyle(
+                                          fontWeight: FontWeight.w600,
+                                          color: Colors.white,
+                                          fontSize: 20,
+                                        ),
+                                      ),
+                                    ),
+                                    InfoTape(
+                                      icon: Icon(
+                                        Icons.recycling_outlined,
+                                        color: Colors.white,
+                                      ),
+                                      text: Text(
+                                        favMealsList[index].complexity.name,
+                                        style: TextStyle(
+                                          fontWeight: FontWeight.w600,
+                                          color: Colors.white,
+                                          fontSize: 20,
+                                        ),
+                                      ),
+                                    ),
+                                    InfoTape(
+                                      icon: Icon(
+                                        Icons.monetization_on,
+                                        color: Colors.white,
+                                      ),
+                                      text: Text(
+                                        favMealsList[index].affordability.name,
+                                        style: TextStyle(
+                                          fontWeight: FontWeight.w600,
+                                          color: Colors.white,
+                                          fontSize: 20,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ],
                             ),
                           ),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                            children: [
-                              InfoTape(
-                                icon: Icon(Icons.timer, color: Colors.white),
-                                text: Text(
-                                  favMealsList[index].duration.toString(),
-                                  style: TextStyle(
-                                    fontWeight: FontWeight.w600,
-                                    color: Colors.white,
-                                    fontSize: 20,
-                                  ),
-                                ),
-                              ),
-                              InfoTape(
-                                icon: Icon(
-                                  Icons.recycling_outlined,
-                                  color: Colors.white,
-                                ),
-                                text: Text(
-                                  favMealsList[index].complexity.name,
-                                  style: TextStyle(
-                                    fontWeight: FontWeight.w600,
-                                    color: Colors.white,
-                                    fontSize: 20,
-                                  ),
-                                ),
-                              ),
-                              InfoTape(
-                                icon: Icon(
-                                  Icons.monetization_on,
-                                  color: Colors.white,
-                                ),
-                                text: Text(
-                                  favMealsList[index].affordability.name,
-                                  style: TextStyle(
-                                    fontWeight: FontWeight.w600,
-                                    color: Colors.white,
-                                    fontSize: 20,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
                   ),
-                ],
+                );
+              },
+            )
+          : Center(
+              child: Text(
+                "No favorite meals",
+                style: TextStyle(color: Colors.white, fontSize: 28),
               ),
             ),
-          );
-        },
-      ),
     );
   }
 }
