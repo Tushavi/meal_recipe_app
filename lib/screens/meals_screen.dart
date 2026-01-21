@@ -46,9 +46,12 @@ class MealsScreen extends StatelessWidget {
               clipBehavior: Clip.hardEdge,
               child: Stack(
                 children: [
-                  Image.network(
-                    filteredListOfMeals[index].imageURL,
-                    fit: BoxFit.cover,
+                  Hero(
+                    tag: filteredListOfMeals[index].id,
+                    child: Image.network(
+                      filteredListOfMeals[index].imageURL,
+                      fit: BoxFit.cover,
+                    ),
                   ),
                   Positioned(
                     bottom: 0,

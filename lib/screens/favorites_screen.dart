@@ -41,9 +41,12 @@ class FavoritesScreen extends ConsumerWidget {
                     clipBehavior: Clip.hardEdge,
                     child: Stack(
                       children: [
-                        Image.network(
-                          favMealsList[index].imageURL,
-                          fit: BoxFit.cover,
+                        Hero(
+                          tag: favMealsList[index].id,
+                          child: Image.network(
+                            favMealsList[index].imageURL,
+                            fit: BoxFit.cover,
+                          ),
                         ),
                         Positioned(
                           bottom: 0,

@@ -29,9 +29,20 @@ class MealDetailsScreen extends ConsumerWidget {
               ref.read(favoritesProvider.notifier).toggleMealFavStatus(meal);
               FavoriteToggleSnackBar(context: context, wasFav: isFav);
             },
-            icon: isFav
-                ? Icon(Icons.favorite, color: Colors.red)
-                : Icon(Icons.favorite_border),
+            icon: AnimatedSwitcher(
+              duration: Duration(milliseconds: 300),
+              transitionBuilder: (child, animation) {
+                return FadeTransition(
+                  opacity: Tween(begin: 0.0, end: 1.0).animate(animation),
+                  child: child,
+                );
+              },
+              child: Icon(
+                isFav ? Icons.favorite : Icons.favorite_border,
+                color: isFav ? Colors.red : Colors.white54,
+                key: ValueKey(isFav),
+              ),
+            ),
           ),
         ],
       ),
@@ -40,10 +51,13 @@ class MealDetailsScreen extends ConsumerWidget {
           padding: const EdgeInsets.all(8.0),
           child: Column(
             children: [
-              Image.network(
-                meal.imageURL,
-                width: double.infinity,
-                fit: BoxFit.cover,
+              Hero(
+                tag: meal.id,
+                child: Image.network(
+                  meal.imageURL,
+                  width: double.infinity,
+                  fit: BoxFit.cover,
+                ),
               ),
               SizedBox(height: 16),
               Text(
